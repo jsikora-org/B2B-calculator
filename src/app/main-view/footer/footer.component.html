@@ -18,22 +18,16 @@
     </div>
 
     <div class="app-footer__apps">
-      <a class="app-footer__app-link" mat-stroked-button href="https://cutter.jsikora.uk/" target="_blank"
-        rel="noopener">
-        <mat-icon>straighten</mat-icon> Cutting optimizer
-      </a>
-      <a class="app-footer__app-link" mat-stroked-button href="https://b2b.jsikora.uk/" target="_blank"
-        rel="noopener">
-        <mat-icon>payments</mat-icon> B2B Calculator
-      </a>
-      <a class="app-footer__app-link" mat-stroked-button href="https://holidays.jsikora.uk/" target="_blank"
-        rel="noopener">
-        <mat-icon>flight_takeoff</mat-icon> Polish Holidays
-      </a>
-      <a class="app-footer__app-link" mat-stroked-button href="https://proporcje.jsikora.uk/" target="_blank"
-        rel="noopener">
-        <mat-icon>calculate</mat-icon> Kalkulator proporcji
-      </a>
+      @for (app of apps; track app.url) {
+        @let current = isCurrent(app);
+        <a class="app-footer__app-link" mat-stroked-button [href]="app.url"
+          [class.app-footer__app-link--current]="current"
+          [attr.target]="current ? null : '_blank'"
+          [attr.rel]="current ? null : 'noopener'"
+          [attr.aria-current]="current ? 'page' : null">
+          <mat-icon>{{ app.icon }}</mat-icon> {{ app.label }}
+        </a>
+      }
     </div>
   </div>
 
